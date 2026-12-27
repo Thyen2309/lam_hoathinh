@@ -1,0 +1,21 @@
+# cache / ban cai (may nao cung cai lai duoc)
+py312/
+Python312/
+*-cache/
+node_modules/
+__pycache__/
+*.pyc
+tmp/
+downloads/
+.env
+*.key
+
+# file video/anh nang: dung Git LFS hoac de ngoai git (xem README)
+aivideo/videochange/
+aivideo/exports/
+*.mp4
+*.mov
+*.webm
+*.zip
+*.kra~
+*.kra.autosave*

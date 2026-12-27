@@ -1,0 +1,5 @@
+interface:
+  display_name: "NotebookLM → Sources & Tổng hợp"
+  short_description: "Điều khiển NotebookLM qua trình duyệt"
+policy:
+  allow_implicit_invocation: false

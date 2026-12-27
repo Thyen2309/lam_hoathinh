@@ -1,0 +1,15 @@
+{
+  "name": "goolee-2d-studio",
+  "displayName": "Goolee 2D Animation Studio",
+  "version": "1.0.0",
+  "description": "Lineless flat-vector 2D character design, grainy gouache backgrounds, Tartakovsky rim-light silhouettes, and cutout 2D animation workflow modeled on Goolee Animation, paired with an auto-updating Style Bible.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Local Studio (D:\\aivideo)"
+  },
+  "suggestedPrompts": [
+    "Thiết kế nhân vật mới theo đúng chuẩn nét vẽ Goolee 2D và lưu vào D:\\aivideo",
+    "Chuyển kịch bản hoặc video gameplay thành storyboard và bộ ảnh 2D chuẩn video_mau",
+    "Cập nhật quy tắc nét vẽ mới vào GOOLEE_2D_STYLE_BIBLE.md"
+  ]
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Claude Plan → OpenCode Execute"
+  short_description: "Claude plans, OpenCode implements"
+policy:
+  allow_implicit_invocation: false
