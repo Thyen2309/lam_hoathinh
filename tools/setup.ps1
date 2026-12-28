@@ -31,7 +31,7 @@ $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Env
 Step '2. Python 3.12 + thu vien (venv rieng)'
 if (-not (Test-Path $Py)) { uv python install 3.12; uv venv --python 3.12 $Venv }
 uv pip install --python $Py -r (Join-Path $Here 'config\requirements.txt')
-uv pip install --python $Py graphifyy==0.9.128
+uv pip install --python $Py graphifyy==0.9.134
 
 Step '3. OpenCode CLI'
 if (Have npm) { npm install -g '@opencode/cli@2.6.7' } else { Write-Warning 'Chua co npm - mo terminal moi roi chay lai setup.' }
@@ -71,8 +71,9 @@ if (-not $cfg.mcpServers) { $cfg | Add-Member mcpServers ([pscustomobject]@{}) -
 $cfg.mcpServers | Add-Member krita ([pscustomobject]@{ command = $Py; args = @((Join-Path $km 'mcp_server.py')) }) -Force
 $cfg | ConvertTo-Json -Depth 10 | Set-Content $mcpF -Encoding UTF8
 
-Step '9. Lien ket thu muc du an aivideo (quy tac Goolee tro vao D:\aivideo)'
-$target = Join-Path $Repo 'aivideo'
+Step '9. Lien ket thu muc du an aivideo (tuong thich duong dan cu D:\aivideo)'
+$target = Join-Path $Repo 'video_chonay\aivideo'
+if (-not (Test-Path $target)) { $target = Join-Path $Repo 'aivideo' }
 if ((Test-Path $target) -and -not (Test-Path $AivideoLink)) { New-Item -ItemType Junction -Path $AivideoLink -Target $target | Out-Null; Write-Host "  $AivideoLink -> $target" }
 else { Write-Host "  Bo qua (da co $AivideoLink hoac khong thay $target)" }
 

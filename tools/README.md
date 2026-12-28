@@ -6,7 +6,7 @@ Repo này chứa **dự án video (`aivideo/`)** và **bộ công cụ (`tools/`
 
 ```
 video_tools/
-├─ aivideo/                 Dự án: style bible, nhân vật, scene, prompt, style_references
+├─ video_chonay/aivideo/    Dự án: VOXEL_3D_STYLE_BIBLE.md, GOOLEE_2D_STYLE_BIBLE.md, SETUP_PIPELINE.md, nhân vật, scene, video
 ├─ tools/
 │  ├─ setup.ps1             Script cài tự động (chạy 1 lần)
 │  ├─ README.md             (file này)
@@ -30,7 +30,7 @@ video_tools/
 | uv | 0.13+ |
 | Krita | 5.3.5 |
 | OpenCode CLI | `@opencode/cli` 2.6.7 |
-| graphify | 0.9.128 (PyPI `graphifyy`) |
+| graphify | 0.9.134 (PyPI `graphifyy`) |
 | Krita MCP | 1.8.1 (copy trong `tools/mcp/krita-mcp`) |
 
 ## Cài trên máy mới (4 bước)
@@ -76,7 +76,7 @@ video_tools/
 ```powershell
 & D:\tools\py312\Scripts\python.exe --version   # 3.12.x
 node --version; uv --version; opencode --version  # 2.6.7
-graphify --version                                # 0.9.128
+graphify --version                                # 0.9.134
 Get-ChildItem ~\.agents\skills | Measure-Object   # ~66 skill
 Get-Content ~\.gemini\antigravity\mcp_config.json # có mục "krita"
 Test-Path D:\aivideo\GOOLEE_2D_STYLE_BIBLE.md     # True

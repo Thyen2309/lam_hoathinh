@@ -31,7 +31,7 @@ LƯU Ý TÊN THƯ MỤC:
 - uv             : 0.13.x trở lên
 - Krita          : 5.3.5
 - OpenCode CLI   : @opencode/cli@2.6.7
-- graphify       : 0.9.128 (PyPI package: graphifyy==0.9.128)
+- graphify       : 0.9.134 (PyPI package: graphifyy==0.9.134)
 - Krita MCP      : 1.8.1 (đã chép sẵn trong tools\mcp\krita-mcp)
 - Plugins Antigravity (Marketplace):
   * Đang BẬT     : firebase, github, graphify, ponytail, swarm, goolee-2d-studio (local)
@@ -81,7 +81,7 @@ lần lượt đúng các bước sau:
    [7] Copy `tools\mcp\krita-mcp` -> `<ToolsRoot>\krita-mcp` và chạy `mcp_server.py install`.
    [8] Ghi/cập nhật mục `mcpServers.krita` trong `%USERPROFILE%\.gemini\antigravity\mcp_config.json`
        (giữ nguyên các MCP server khác nếu đã có).
-   [9] Tạo Junction `D:\aivideo` -> `<REPO>\aivideo` (nếu máy không có ổ D thì trỏ `%USERPROFILE%\aivideo`).
+   [9] Tạo Junction `D:\aivideo` -> `<REPO>\video_chonay\aivideo` (tương thích đường dẫn cũ).
 4) Nếu bước [6] (tải skill GitHub) lỗi mạng hoặc thiếu npx:
    - Chạy lại từng repo từ `tools\config\skill-sources.txt`:
      npx -y skills add <repo> --skill <ten-skill> -g -y
@@ -125,7 +125,7 @@ Chạy trong PowerShell:
 node --version                                    # Mong đợi: v26.x (hoặc LTS)
 uv --version                                      # Mong đợi: uv 0.13+
 opencode --version                                # Mong đợi: opencode v2.6.7
-& D:\tools\py312\Scripts\graphify.exe --version   # Mong đợi: graphify 0.9.128
+& D:\tools\py312\Scripts\graphify.exe --version   # Mong đợi: graphify 0.9.134
 (Get-ChildItem "$env:USERPROFILE\.agents\skills" -Directory).Count   # ~66 skill
 Test-Path "$env:USERPROFILE\.gemini\config\plugins\goolee-2d-studio\rules\AGENTS.md" # True
 Get-Content "$env:USERPROFILE\.gemini\antigravity\mcp_config.json"   # Có mục "krita"

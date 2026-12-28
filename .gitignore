@@ -9,13 +9,16 @@ tmp/
 downloads/
 .env
 *.key
-
-# file video/anh nang: dung Git LFS hoac de ngoai git (xem README)
-aivideo/videochange/
-aivideo/exports/
-*.mp4
-*.mov
-*.webm
-*.zip
 *.kra~
 *.kra.autosave*
+
+# file tam graphify (giu lai graph.html, graph.json, GRAPH_REPORT.md)
+graphify-out/.graphify_*
+graphify-out/cache/
+
+# 2 video > 100 MB (vuot gioi han 100 MB/file cua GitHub khi chua cai Git LFS)
+# Tat ca video < 100 MB (san_pham/, scenes/, videote/) DEU duoc commit len git.
+# Neu muon day luon 2 file nay len GitHub, cai Git LFS roi chay:
+#   git lfs install && git lfs track "video_chonay/aivideo/videochange/*.mp4" "video_chonay/aivideo/video_mau/*.mp4"
+video_chonay/aivideo/videochange/*.mp4
+video_chonay/aivideo/video_mau/*.mp4
