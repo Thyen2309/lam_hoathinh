@@ -1,0 +1,71 @@
+================================================================================
+HƯỚNG DẪN BÀN GIAO CHO AI Ở MÁY NHÀ LÀM TIẾP (HANDOFF & PRODUCTION PACK)
+Dự án: Chuyển thể Video Sinh Tồn Mini World 2025 -> Hoạt Hình 3D Điện Ảnh Mượt
+Cập nhật: 2026-12-30 (Phiên bản v2.1.0 - Chuẩn 100% Đồ Họa Mini World: Creata)
+================================================================================
+
+[0] CHỈ THỊ DÀNH CHO AI MỚI KHI ĐỌC FILE NÀY:
+Bạn đang tiếp quản dự án làm phim hoạt hình AI chuyển thể từ video chơi game Mini World.
+Hãy đọc toàn bộ file này + file `VOXEL_3D_STYLE_BIBLE.md` và `PROMPTS_V3_MINIWORLD.txt` cùng thư mục.
+Người dùng thích phong cách làm việc: TỰ ĐỘNG TRIỂN KHAI LUÔN, KHÔNG HỎI XIN PHÉP LẶT VẶT, và SAU MỖI LẦN NGƯỜI DÙNG GÓP Ý SỬA CÁCH VẼ / CHUYỂN ĐỘNG thì PHẢI CẬP NHẬT NGAY vào cả file `.md` lẫn `.txt` trong cùng lượt trả lời.
+
+--------------------------------------------------------------------------------
+[1] TÌNH TRẠNG DỰ ÁN HIỆN TẠI (ĐÃ LÀM TỚI ĐÂU?)
+--------------------------------------------------------------------------------
+1. Video nguồn cần chuyển thể (dài 26 phút 01 giây, 595 MB):
+   `videochange\YTSave.to_YouTube_Media_BWwuQ-m9lXk_Tóm-tắt-100-ngày-sinh-tồn-phiên-bản-mới-nhất-Mini-World-2025_001_1080p.mp4`
+
+2. Các bản đã xuất trong `san_pham\`:
+   - `miniworld_sinh_ton_2d_30s.mp4`: Bản thử nghiệm 2D phẳng kiểu kể chuyện (00:00 -> 00:32.52).
+   - `miniworld_voxel_30s.mp4`: Bản thử nghiệm 3D v1 (00:00 -> 00:32.52) - chuyển động thật nhưng lúc đó lỡ dùng chữ "Minecraft" nên cây bị vuông pixel kiểu Minecraft và diễn hoạt còn hơi máy móc.
+
+3. Bản MỚI NHẤT ĐÃ DUYỆT ĐỒ HỌA (`v3` - 100% chuẩn cây cối & nhân vật Mini World + chuyển động mượt kiểu con người):
+   - Đã tạo xong trọn bộ 4 clip `v3` (mỗi clip dài 10 giây, tỷ lệ 16:9) trên Gemini Web Pro (`dthyenst1@gmail.com`):
+     * Cảnh 1 v3 (00:00.0 -> 00:08.1): https://gemini.google.com/app/d7ada06e958eb831  ("Kirocute's Forest Sprint")
+     * Cảnh 2 v3 (00:08.1 -> 00:16.2): https://gemini.google.com/app/c6ff06e19ca8b195  ("Kirocute's Map Quest")
+     * Cảnh 3 v3 (00:16.2 -> 00:24.1): https://gemini.google.com/app/39ca6e8a0fd20033  ("Kirocute's Desert Sprint")
+     * Cảnh 4 v3 (00:24.1 -> 00:32.52): https://gemini.google.com/app/b70d12e651b0c7a2 ("Kirocute's Tree Chop")
+   - 4 ảnh chụp kiểm chứng chất lượng của 4 clip v3 đã lưu sẵn tại:
+     `style_references\miniworld_world_refs\gemini_v3_shot01..04_*.png`
+   - VIỆC ĐẦU TIÊN CẦN LÀM Ở NHÀ (nếu `scenes\miniworld_30s_v3\` chưa có đủ 4 file `.mp4`):
+     Tải 4 video từ 4 link trên bỏ vào `scenes\miniworld_30s_v3\` (theo đúng thứ tự Cảnh 1 -> 4), rồi chạy:
+     `python stitch_miniworld_30s_v3.py`
+     -> Script sẽ tự nối mượt (cross-dissolve 0.30s, tăng tốc nhẹ ~1.2x cho gọn nhịp, scale 1920x1080 30fps) và lồng khớp khít âm thanh gốc `scenes\miniworld_ep01_30s\master_audio.m4a` xuất ra `san_pham\miniworld_3d_30s_v3.mp4`!
+
+4. ĐIỂM BẮT ĐẦU CHO ĐOẠN TIẾP THEO (ĐOẠN 2):
+   - Đoạn 1 kết thúc chính xác tại mốc **`00:00:32.52`** của video gốc trong `videochange\` (kết thúc trọn câu: "...cố gắng chọn một con map thật là đẹp, có vùng đất tuyết luôn.").
+   - Khi người dùng yêu cầu làm tiếp Đoạn 2 (30s tiếp theo): cắt từ **`00:00:32.52`** tới khoảng **`00:01:05`** (chọn đúng điểm nghỉ câu dựa trên biên độ âm thanh RMS), giữ nguyên âm thanh gốc làm `master_audio_ep02.m4a`, chia làm 4 cảnh x ~8 giây, gửi lên Gemini Web ở chế độ `Tạo video • Ngang (16:9)` theo đúng công thức prompt ở Mục [2] bên dưới.
+
+--------------------------------------------------------------------------------
+[2] QUY TẮC SỐNG CÒN VỀ ĐỒ HỌA & CHUYỂN ĐỘNG (BẮT BUỘC TUÂN THỦ 100%)
+--------------------------------------------------------------------------------
+1. THẾ GIỚI & CÂY CỐI = MINI WORLD: CREATA (KHÔNG PHẢI MINECRAFT!):
+   - CẤM TUYỆT ĐỐI viết từ `"Minecraft"` hoặc `"pixel-textured"` trong bất kỳ prompt nào!
+   - Video `video_mau\...Alex-Steve-Legends...mp4` CHỈ dùng làm khuôn mẫu về góc máy điện ảnh, mờ hậu cảnh bokeh, nắng volumetric, motion blur và nhịp hành động nhanh 30fps.
+   - Cây chuẩn Mini World (`style_references\miniworld_world_refs\mw_01_forest_trees.jpg`):
+     * Thân cây gỗ nâu tròn nhẵn mịn có nhánh xòe ngang (smooth rounded chocolate-brown wooden tree trunks with angled side branches).
+     * Tán lá chùm phồng tròn trịa mềm mại (lush fluffy sculpted leaf-clump canopies), có quả táo đỏ nhỏ treo dưới tán và lá rụng hình bầu dục dưới cỏ.
+     * Địa hình bậc khối nhưng bề mặt sơn mịn như đồ chơi vinyl (velvety lime-green stepped terrain blocks with smooth warm terracotta dirt sides), có bông cỏ đuôi chồn màu vàng cam uốn cong 3D (curved 3D golden-orange foxtail grass plumes).
+     * Nhà gỗ dùng mái ngói dốc xếp lớp (sloped terracotta shingle roof) + đèn lồng đồng lửa xanh cyan + rìu đá lưỡi cong hình bán nguyệt mịn (smooth curved crescent-bladed stone survival axe).
+
+2. NHÂN VẬT CHÍNH `KIROCUTE` (GIỮ ĐỒNG NHẤT XUYÊN SUỐT CẢ SERIES):
+   - Tỷ lệ Chibi 3D Mini World (~1:2.4), da và tóc điêu khắc khối mượt (KHÔNG chia ô vuông pixel):
+   - Tóc nâu sẫm buộc băng đô da màu nâu vàng (tan leather headband), cài 1 chiếc lông vũ đại bàng thẳng đứng màu trắng có vạch đỏ ở giữa và chóp đen.
+   - 3 chấm đỏ dọc giữa trán ngay dưới băng đô + 2 vệt sơn đỏ ngang trên mỗi bên má.
+   - Áo gile da nâu mở ngực (open smooth brown buckskin vest), khố vải kem (cream waist cloth), bốt nâu sẫm, cầm rìu đá lưỡi cong bán nguyệt.
+
+3. DIỄN HOẠT GIỐNG CON NGƯỜI & CHIỀU SÂU KHÔNG GIAN (KHÔNG ĐƯỢC MÁY MÓC!):
+   - Luôn có nhịp lấy đà (anticipation), quán tính theo sau (follow-through), dồn trọng lượng chân, vai thở tự nhiên, nhịp làm việc/chạy nhảy nhanh gọn dứt khoát.
+   - Ánh mắt (Eye-line direction): Phải mô tả rõ mắt liếc đi đâu, nhìn vào điểm nào trên vật thể trước khi chém/nhảy, lông mày nhíu hoặc nhướn theo cảm xúc (KHÔNG nhìn đơ vô hồn thẳng vào camera).
+   - Chiều sâu 3 lớp & Tương tác vật lý thật: Tách rõ Tiền cảnh mờ gần ống kính / Trung cảnh nơi Kirocute đứng có bóng đổ tiếp xúc dưới đế giày / Hậu cảnh xa mờ bokeh (đảo bay, đền cổ, đà điểu). Nhân vật CHỈ chạm tay/vung rìu trúng vật thể nằm ngay sát cạnh mình ở trung cảnh — TUYỆT ĐỐI KHÔNG tương tác với vật ở xa như thể nó nằm ngay bên cạnh!
+
+--------------------------------------------------------------------------------
+[3] CÀI ĐẶT NHANH TRÊN MÁY Ở NHÀ (NẾU MÁY MỚI CHƯA CÀI CÔNG CỤ)
+--------------------------------------------------------------------------------
+1. Cài thư viện Python để cắt ghép video & tách âm thanh không cần cài FFmpeg rời:
+   `pip install pillow imageio-ffmpeg numpy pyyaml`
+2. Nếu dùng Antigravity ở nhà, chép toàn bộ plugin đã đóng gói sẵn trong thư mục này vào cấu hình toàn cục:
+   PowerShell:
+   `New-Item -ItemType Directory -Force "$env:USERPROFILE\.gemini\config\plugins" | Out-Null`
+   `Copy-Item ".\_portable_plugins_backup\*" "$env:USERPROFILE\.gemini\config\plugins\" -Recurse -Force`
+3. Mở trình duyệt tích hợp trong Antigravity (`/browser`), đăng nhập Google Gemini Pro (`https://gemini.google.com/app`), bật công cụ `Tạo video` + tỷ lệ `Ngang (16:9)` và dùng nguyên bộ khung Prompt trong file `PROMPTS_V3_MINIWORLD.txt`!

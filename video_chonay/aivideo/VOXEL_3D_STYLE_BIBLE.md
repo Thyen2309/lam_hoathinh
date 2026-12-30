@@ -1,81 +1,95 @@
-# VOXEL 3D CINEMATIC ACTION — TÀI LIỆU CHUẨN HÓA (`video_mau` MỚI)
+# MINI WORLD 3D CINEMATIC ACTION — TÀI LIỆU CHUẨN HÓA (`v2.0.0`)
 
-> **DÀNH CHO MỌI AI AGENT / NGƯỜI DÙNG ĐỌC FILE NÀY:**
-> 1. Nguồn tham chiếu hiện tại: `D:\video _tools\video_chonay\aivideo\video_mau\YTSave.to_YouTube_Media_vj3T_72o6bI_NETHER-VS-OVERWORLD-Alex-Steve-Legends_001_1080p.mp4` (`1920×1080`, `30 fps`, `12:34`).
-> 2. Thư mục làm việc gốc (Single Source of Truth): **`D:\video _tools\video_chonay\aivideo\`**
-> 3. Thư mục xuất video thành phẩm: **`D:\video _tools\video_chonay\aivideo\san_pham\`**
-> 4. **Quy tắc tự động cập nhật (Living Bible):** Mỗi lần đổi phong cách, chỉnh prompt nhân vật, thay đổi quy trình tạo video hay duyệt clip mới → cập nhật trực tiếp vào thân file này + lưu ảnh chuẩn vào `style_references\` + ghi thêm 1 dòng vào `Changelog` trong cùng lượt trả lời.
-
----
-
-## 1. Đặc trưng Hình ảnh & Chuyển động (`Alex & Steve Legends`)
-Khác với tranh 2D kể chuyện tĩnh, phong cách mặc định mới là **3D Blocky / Voxel Cinematic Action** (giống *Black Plasma Studios / Squared Media / Alex & Steve Legends*):
-1. **Nhân vật khối hộp có khớp mượt:** Pixel texture sắc nét trên da/tóc/áo, nhưng **đầu–thân–tay–chân cử động linh hoạt**, mắt–mày–miệng biểu cảm theo lời thoại. Hợp nhất với skin **Mini World** (`Kirocute`).
-2. **Ánh sáng & Chiều sâu điện ảnh:** Ánh nắng volumetric xiên qua tán cây voxel, phản sáng khối băng/đèn lồng/mắt phát sáng, **độ sâu trường ảnh (bokeh mờ hậu cảnh)** rõ rệt.
-3. **Chuyển động thật (`30 fps`, không dùng ảnh tĩnh kéo zoom):**
-   - Nhân vật **chạy thật, nhảy qua block, vung rìu/kiếm, bay bằng cánh/phản lực**.
-   - **Motion blur** ở các cú vung vũ khí hoặc lao nhanh.
-   - Camera 3D tracking bám sát nhân vật, lá cây/bụi/tàn lửa bay trong không gian 3D.
+> **QUY TẮC CỐT LÕI (ĐỌC KỸ TRƯỚC KHI VIẾT MỌI PROMPT):**
+> 1. **Đồ họa Thế giới, Cây cối, Địa hình & Nhân vật = 100% MINI WORLD: CREATA** (tham chiếu thực tế tại `style_references\miniworld_world_refs\`).
+>    - **TUYỆT ĐỐI KHÔNG DÙNG từ khóa `"Minecraft"` hoặc `"pixel-textured"` trong prompt!** Gõ chữ `"Minecraft"` sẽ làm AI vẽ thân cây vuông nhám 16×16 và khối lá vuông cứng của Minecraft, sai hẳn chất **Mini World**.
+> 2. **Vai trò của `video_mau` (`Alex & Steve Legends`) = CHỈ LÀ KHUÔN MẪU ĐIỆN ẢNH & CHUYỂN ĐỘNG:**
+>    - Học từ `video_mau`: nhịp diễn hoạt `30fps` dứt khoát có lực giống người thật, camera 3D tracking, mờ hậu cảnh bokeh, nắng volumetric, motion blur khi vung vũ khí/chạy nhảy, ánh mắt có điểm nhìn rõ ràng.
+>    - **Không lấy** texture pixel nhám hay cây vuông kiểu Minecraft của `video_mau`.
+> 3. **Thư mục gốc:** `D:\video _tools\video_chonay\aivideo\` • **Thành phẩm:** `D:\video _tools\video_chonay\aivideo\san_pham\`
+> 4. **Living Bible Auto-Sync:** Mọi góp ý/điều chỉnh về nét vẽ, cây cối, tỷ lệ, nhịp chuyển động đều phải cập nhật ngay vào file này + `SETUP_PIPELINE.md` + `Changelog` trong cùng lượt trả lời.
 
 ---
 
-## 2. Quy trình Tự động Hoàn Toàn: Gemini Web Pro → Antigravity
-1. **Antigravity (Local FFmpeg trên ổ `D:`):** Đọc video gốc (`videochange\`), tách âm thanh chuẩn (`master_audio.m4a`), chia kịch bản thành các shot **6–9 giây** khớp đúng điểm ngắt câu.
-2. **Gemini Web Pro (qua Browser Subagent trên trình duyệt tích hợp):**
-   - Chế độ: **`Tạo video • Ngang (16:9)`** (tài khoản Google AI Pro đã đăng nhập sẵn).
-   - **Lưu ý bảo mật trình duyệt:** Sandbox chặn agent tự upload ảnh từ ổ đĩa lên `gemini.google.com`.
-     - *Tự động 100%:* Dùng **text-to-video** với khối `[CHARACTER LOCK]` chi tiết bên dưới (đã kiểm chứng ra đúng `Kirocute` 100% ở Cảnh 1 — `gemini_verified_shot01_kirocute.png`).
-     - *Muốn giữ ảnh gốc:* Người dùng kéo thả ảnh `ref_skin_18s.jpg` + `f01_00m10s.jpg` vào ô prompt rồi agent gửi prompt & tải clip về.
-   - Thời gian render: **1–3 phút / clip ~8–9 giây** (`~8 MB`, `.mp4`, 16:9).
-   - Tải về lưu vào: `D:\video _tools\video_chonay\aivideo\scenes\voxel_30s\shot_XX.mp4`.
-3. **Antigravity (Lắp ráp hậu kỳ bằng Python + FFmpeg):** Cắt/nối các clip `shot_01.mp4`, `shot_02.mp4`, ... khớp đúng nhịp âm thanh gốc `master_audio.m4a` → xuất thẳng ra **`D:\video _tools\video_chonay\aivideo\san_pham\`**.
+## 1. Giải phẫu Đồ họa Chuẩn **Mini World: Creata** (Phân biệt rõ với Minecraft)
+
+| Thành phần | Chuẩn **Mini World: Creata** (BẮT BUỘC DÙNG) | Kiểu Minecraft (CẤM DÙNG) |
+|---|---|---|
+| **Cây cối (Trees)** | Thân cây gỗ nâu nhẵn mịn hình trụ bo tròn có **nhánh gỗ xòe ngang** đỡ tán; **tán lá chùm phồng tròn trịa (fluffy sculpted leaf clumps)** xếp tầng mềm mại màu xanh lá tươi / xanh cốm, điểm **chùm quả táo đỏ nhỏ** dưới tán và **lá rụng hình bầu dục** dưới đất (`mw_01_forest_trees.jpg`). | Thân cây hộp vuông thẳng đơ nhám pixel 16×16, tán lá xếp bằng các khối hộp vuông góc cạnh. |
+| **Địa hình & Cỏ hoa** | Địa hình bậc khối hộp nhưng bề mặt **sơn mịn mượt như đồ chơi vinyl (smooth hand-painted stylized textures)**: mặt cỏ xanh non mướt (`#62AD18`) phủ trên vách đất nâu cam mịn (`#7A4620`), mọc xen **bông cỏ đuôi chồn màu vàng cam uốn cong 3D** và cụm cỏ xanh lá cong mềm. | Khối đất cỏ lốm đốm hạt nhiễu pixel vuông, cỏ dạng 2 tấm phẳng pixel cắt chéo. |
+| **Kiến trúc & Đạo cụ** | Nhà gỗ ván mịn kèm **mái ngói dốc xếp lớp (sloped terracotta shingle roof)**, gạch đá lát bo tròn mịn, đèn lồng đồng treo tường ánh lửa xanh cyan, **rìu đá lưỡi cong hình bán nguyệt mịn** buộc dây da vào cán gỗ tròn (`mw_04_sakura_skyisland_cabin.jpg`). | Mái bậc thang cầu thang vuông, rìu răng cưa bậc thang pixel. |
+| **Nhân vật (`Kirocute`)** | Tỷ lệ **Chibi 3D Mini World (`~1 : 2.4`)**: đầu bo góc mềm mịn (smooth matte skin, không hạt pixel), mắt hoạt hình to biểu cảm có lòng trắng & tròng nâu rõ, tóc nâu điêu khắc khối mượt, băng đô da, 1 lông vũ trắng-đỏ-đen, 3 chấm đỏ trên trán, 2 vệt sơn đỏ mỗi má, áo gile da nâu, khố kem, bốt nâu. | Nhân vật tỷ lệ Steve dài cứng, mặt và tóc chia ô vuông pixel 8×8. |
 
 ---
 
-## 3. Bộ Master Prompt Đã Kiểm Chứng (Copy-Paste Cho Mọi Cảnh)
+## 2. Bộ Master Prompt Chuẩn `v2.0` (100% Mini World World + Điện ảnh 30fps)
 
-### `[STYLE LOCK]` (Luôn đặt ở đầu prompt Gemini Video)
+### `[MINI WORLD VISUAL LOCK]` (Đặt đầu mọi prompt — KHÔNG chứa từ `"Minecraft"`)
 ```text
-16:9 widescreen cinematic 3D blocky voxel animated action film (Minecraft / Black Plasma Studios / Alex & Steve Legends animation style, crisp 30fps expressive human-like character animation, glossy voxel block textures, deep 3D parallax with distinct foreground/midground/background planes, rich depth of field bokeh, volumetric sunlight, punchy motion blur on fast action).
+16:9 widescreen high-budget 3D stylized animated adventure film set in the colorful "Mini World: Creata" universe (smooth hand-painted toy-like cartoon 3D aesthetic, velvety lime-green stepped terrain blocks with smooth warm terracotta dirt sides, ZERO gritty 16x16 pixel noise textures). Mini World signature flora: smooth rounded chocolate-brown wooden tree trunks with angled side branches, lush fluffy sculpted leaf-clump canopies in vibrant emerald and olive-chartreuse green with tiny hanging red wild apples and oval fallen leaves on the grass, plus graceful curved 3D golden-orange foxtail grass plumes. Cinematic studio lighting: volumetric sunbeams, rich shallow depth-of-field bokeh, dynamic 30fps 3D camera tracking, and punchy motion blur on fast action.
 ```
 
-### `[ANIMATION & DEPTH LOCK]` (Bắt buộc để không bị máy móc / phẳng không gian)
+### `[CHARACTER LOCK — KIROCUTE MINI WORLD]`
 ```text
-Fast, snappy, human-like acting with anticipation, follow-through, natural weight shift, asymmetric poses, breathing shoulders, and lively momentum (NEVER stiff or robotic loops). Detailed expressive eye-line direction: eyes actively track the target object/horizon with sharp brow reactions, quick purposeful glances, and natural blinks (never blank staring straight at the camera). Strict spatial depth & physical contact grounding: keep foreground props, character, and distant landmarks clearly separated in scale and parallax; hands/tools make direct physical contact ONLY with nearby grounded objects with matching cast shadows and impact particles (never interact with distant background objects as if right beside them).
+Main character "Kirocute": an agile cute chibi-proportioned Mini World 3D tribal scout (smooth matte cartoon skin and sculpted dark-brown hair with rounded chibi head, NOT pixelated squares), wearing a tan leather forehead headband with one upright white eagle feather banded with red and a black tip on the side, three small vertical red dots painted on his forehead, two short red war-paint stripes on each cheek, expressive animated cartoon eyes and eyebrows, an open smooth brown buckskin vest, cream waist cloth, dark brown boots, carrying a smooth curved crescent-bladed stone survival axe lashed to a round wooden handle.
 ```
 
-### `[CHARACTER LOCK — KIROCUTE]` (Giữ đồng nhất 100% không cần upload ảnh)
+### `[ANIMATION & DEPTH LOCK]`
 ```text
-Main character "Kirocute": a cute agile blocky voxel tribal adventurer with dark brown pixel-textured hair, a tan leather headband around his forehead, a single upright white feather with a red band and black tip tucked on the side of his head, three tiny vertical red dots painted on his forehead, two short red stripes on each cheek, expressive animated blocky eyes and eyebrows, an open brown buckskin vest over bare blocky torso, a cream waist cloth, dark brown boots, holding a voxel stone survival axe.
-```
-
-### Prompt Cảnh 1 (ĐÃ KIỂM CHỨNG THÀNH CÔNG — `Kirocute's Forest Sprint`)
-```text
-[STYLE LOCK] [CHARACTER LOCK — KIROCUTE] Action: Dynamic low-angle front-3/4 3D tracking camera following Kirocute as he sprints energetically forward down a sunlit grassy blocky forest path, pumping his arms and legs smoothly, leaping agilely over a mossy stone block, his feather bobbing, eyes bright with an excited confident smile. Tall voxel oak trees, swaying grass blades, warm golden morning sunbeams filtering through leaves, drifting particles, subtle cinematic motion blur. No UI, no HUD, no text, no watermarks.
+Fast, snappy, human-like acting with anticipation, follow-through, natural weight shift, asymmetric poses, breathing shoulders, and lively momentum (NEVER stiff or robotic loops). Detailed expressive eye-line direction: eyes actively track the target object/horizon with sharp brow reactions, quick purposeful glances, and natural blinks (never blank staring straight at the camera). Strict spatial depth & physical contact grounding: keep close blurred foreground foliage, grounded midground character with crisp contact shadow, and distant soft-bokeh landmarks clearly separated in scale and parallax; hands and tools make direct physical contact ONLY with nearby grounded objects (never interact with distant background landmarks as if right beside them).
 ```
 
 ---
 
-## 4. Ảnh Mẫu Tham Chiếu (`D:\video _tools\video_chonay\aivideo\style_references\new_mau_nether\`)
-| File | Đặc trưng |
-|---|---|
-| `f01_00m10s.jpg` | Ban ngày tươi sáng, nhân vật khối hộp cầm khối băng, bokeh mờ hậu cảnh |
-| `f02_00m30s.jpg` | Cảnh làng đêm sương mù, đèn lồng vàng ấm, tập hợp nhiều nhân vật |
-| `f03_01m00s.jpg` | Cảnh hành động vung kiếm với **motion blur** mạnh |
-| `f05_02m30s.jpg` | Phản diện Piglin cận cảnh, mắt trắng phát sáng, nắng vàng ấm |
-| `f07_05m00s.jpg` | Cận cảnh biểu cảm gương mặt khối hộp (mày, mắt, miệng), ánh sáng ngược ấm |
-| `f08_07m00s.jpg` | Toàn cảnh trận chiến trên không, nhân vật bay với cánh + lửa phản lực + hạt khói |
-| `gemini_verified_shot01_kirocute.png` | **Ảnh chụp kiểm chứng Cảnh 1** sinh tự động từ Gemini Web Pro (`Kirocute's Forest Sprint`, ~9s, 16:9) |
-| `gemini_verified_shot02_map.png` | **Ảnh chụp kiểm chứng Cảnh 2** (`Kirocute's Map Discovery`, cánh đồng hoa loa kèn, bản đồ & đà điểu) |
-| `gemini_verified_shot03_desert.png` | **Ảnh chụp kiểm chứng Cảnh 3** (`Voxel Desert Stealth`, đêm sa mạc & đền cổ phát sáng cyan) |
-| `gemini_verified_shot04_island.png` | **Ảnh chụp kiểm chứng Cảnh 4** (`Kirocute's Voxel Adventure`, đảo bay, nhà gỗ đèn lồng xanh & chặt gỗ) |
+### 4 Prompt `v3` Đã Kiểm Chứng 100% Chuẩn Mini World (`00:00` → `00:32.52`)
+
+* **Cảnh 1 `v3` (`00:00 – 00:08.1` — Rừng cây táo Mini World & vượt bậc đất cỏ mịn)**
+  - Link Gemini đã tạo: `https://gemini.google.com/app/d7ada06e958eb831`
+  - Prompt nguyên văn:
+    ```text
+    16:9 widescreen high-budget 3D stylized animated adventure film set in the colorful "Mini World: Creata" universe (smooth hand-painted toy-like cartoon 3D aesthetic, velvety lime-green stepped terrain blocks with smooth warm terracotta dirt sides, ZERO gritty pixel noise textures). Mini World signature flora: smooth rounded chocolate-brown wooden tree trunks with angled side branches, lush fluffy sculpted leaf-clump canopies in vibrant emerald and olive-chartreuse green with tiny hanging red wild apples and oval fallen leaves scattered on the grass, plus graceful curved 3D golden-orange foxtail grass plumes swaying in the breeze. Cinematic studio lighting: volumetric morning sunbeams, rich shallow depth-of-field bokeh, dynamic 30fps 3D camera tracking, and punchy motion blur on fast action. Main character "Kirocute": an agile cute chibi-proportioned Mini World 3D tribal scout (smooth matte cartoon skin and sculpted dark-brown hair with rounded chibi head), wearing a tan leather forehead headband with one upright white eagle feather banded with red and a black tip on the side, three small vertical red dots painted on his forehead, two short red war-paint stripes on each cheek, expressive animated cartoon eyes and eyebrows, an open smooth brown buckskin vest, cream waist cloth, dark brown boots, carrying a smooth curved crescent-bladed stone survival axe lashed to a round wooden handle. Fast, snappy, human-like acting with anticipation, follow-through, natural weight shift, asymmetric poses, breathing shoulders, and lively momentum. Detailed expressive eye-line direction: eyes actively scan the woodland trail ahead, glance down sharply at a low grassy terrain ledge before leaping, then lock forward with an eager grin. Strict spatial depth & physical contact grounding: blurred golden foxtail grass plumes pass close in the foreground; Kirocute sprints fast on the midground grass casting a crisp contact shadow under his boots; fluffy Mini World apple trees stay clearly separated in soft background bokeh. Action: Dynamic low-angle tracking shot moving briskly alongside Kirocute as he sprints fast through the sunlit Mini World forest, crouches in quick anticipation, vaults athletically up and over a stepped grass ledge with a lively feather bounce, absorbs the landing in his knees kicking up fallen oval leaves, and charges onward. No UI, no HUD, no text, no watermarks.
+    ```
+
+* **Cảnh 2 `v3` (`00:08.1 – 00:16.2` — Đồng hoa loa kèn trắng, cỏ đuôi chồn, đọc bản đồ & đà điểu xa)**
+  - Link Gemini đã tạo: `https://gemini.google.com/app/c6ff06e19ca8b195`
+  - Prompt nguyên văn:
+    ```text
+    16:9 widescreen high-budget 3D stylized animated adventure film set in the colorful "Mini World: Creata" universe (smooth hand-painted toy-like cartoon 3D aesthetic, velvety lime-green stepped terrain blocks with smooth warm terracotta dirt sides, ZERO gritty pixel noise textures). Mini World signature flora: smooth rounded chocolate-brown wooden tree trunks with angled side branches and fluffy sculpted leaf-clump canopies in the distant hills, fields of graceful curved 3D golden-orange foxtail grass plumes and smooth blooming white trumpet lilies swaying in the breeze. Cinematic studio lighting: volumetric morning sunbeams, rich shallow depth-of-field bokeh, dynamic 30fps 3D camera tracking, and punchy motion blur on fast action. Main character "Kirocute": an agile cute chibi-proportioned Mini World 3D tribal scout (smooth matte cartoon skin and sculpted dark-brown hair with rounded chibi head), wearing a tan leather forehead headband with one upright white eagle feather banded with red and a black tip on the side, three small vertical red dots painted on his forehead, two short red war-paint stripes on each cheek, expressive animated cartoon eyes and eyebrows, an open smooth brown buckskin vest, cream waist cloth, dark brown boots, with a smooth curved crescent-bladed stone survival axe tucked at his belt. Fast, snappy, human-like acting with anticipation, follow-through, natural weight shift, asymmetric poses, breathing shoulders, and lively momentum. Detailed expressive eye-line direction: eyes dart quickly left-to-right reading the parchment map surface, then snap up sharply toward the distant golden horizon with raised brows and an eager determined grin. Strict spatial depth & physical contact grounding: soft out-of-focus white lilies and golden foxtail plumes sway close in the foreground; Kirocute stands grounded in the midground meadow gripping BOTH edges of the crinkled paper map with real hand contact and a clear boot shadow; two cute stylized smooth-3D wild ostriches walk far away on the misty background hill next to fluffy Mini World trees with strong parallax separation. Action: Brisk medium-wide 3D tracking arc around Kirocute as he whips open the survival map with snappy energy, shifts weight onto his front foot while tracking the map route with quick eye movements, snaps the map rolled up in one hand, and breaks into a lively jog toward the horizon. No UI, no HUD, no text, no watermarks.
+    ```
+
+* **Cảnh 3 `v3` (`00:16.2 – 00:24.1` — Đêm sa mạc dừa lá cong, bậc cát mịn & đền cổ cyan xa tít)**
+  - Link Gemini đã tạo: `https://gemini.google.com/app/39ca6e8a0fd20033`
+  - Prompt nguyên văn:
+    ```text
+    16:9 widescreen high-budget 3D stylized animated adventure film set in the colorful "Mini World: Creata" universe (smooth hand-painted toy-like cartoon 3D aesthetic, smooth stepped desert sand blocks in warm twilight tones, ZERO gritty pixel noise textures). Mini World signature desert flora: curved smooth-trunk tropical palm trees with drooping curved green palm fronds, smooth rounded multi-arm green desert cacti, and a deep plum-indigo starry night sky with a glowing crescent-full moon. Cinematic studio lighting: volumetric moonlight, rich shallow depth-of-field bokeh, dynamic 30fps 3D camera tracking, and punchy motion blur on fast action. Main character "Kirocute": an agile cute chibi-proportioned Mini World 3D tribal scout (smooth matte cartoon skin and sculpted dark-brown hair with rounded chibi head), wearing a tan leather forehead headband with one upright white eagle feather banded with red and a black tip on the side, three small vertical red dots painted on his forehead, two short red war-paint stripes on each cheek, expressive animated cartoon eyes and eyebrows, an open smooth brown buckskin vest, cream waist cloth, dark brown boots, gripping a smooth curved crescent-bladed stone survival axe lashed to a round wooden handle. Fast, snappy, human-like acting with anticipation, follow-through, natural weight shift, asymmetric poses, breathing shoulders, and lively momentum. Detailed expressive eye-line direction: Kirocute narrows his eyes intensely, flicks a quick cautious glance left-to-right scanning the dark desert palms, then locks his gaze straight toward a small glowing cyan stone shrine far on the horizon. Strict spatial depth & physical contact grounding: out-of-focus curved palm fronds and a smooth cactus silhouette frame the close foreground; Kirocute crouches and sprints ONLY on the nearby midground sand terrain, his boots kicking real puffs of moonlit sand with a crisp contact shadow; the glowing cyan ancient shrine sits FAR away across a wide misty desert basin on the horizon (small distant scale, clearly NOT right beside him). Action: Snappy low-angle side-3/4 tracking shot as Kirocute pops up from a stealthy crouch behind a sandy stepped ledge, shifts weight smoothly, grips his curved stone axe tightly at his side with bright moonlight rim-lighting, and bursts into an athletic dash across the sand toward the distant cyan beacon. No UI, no HUD, no text, no watermarks.
+    ```
+
+* **Cảnh 4 `v3` (`00:24.1 – 00:32.52` — Nhà mái ngói dốc đèn lồng xanh, đảo bay xa & chặt cây táo tròn)**
+  - Link Gemini đã tạo: `https://gemini.google.com/app/b70d12e651b0c7a2`
+  - Prompt nguyên văn:
+    ```text
+    16:9 widescreen high-budget 3D stylized animated adventure film set in the colorful "Mini World: Creata" universe (smooth hand-painted toy-like cartoon 3D aesthetic, velvety lime-green stepped terrain blocks with smooth warm terracotta dirt sides, smooth rounded cobblestone courtyard, ZERO gritty pixel noise textures). Mini World signature flora & architecture: a tall smooth rounded chocolate-brown wooden tree trunk with angled side branches and lush fluffy sculpted green-and-pink sakura leaf-clump canopies, a cozy rustic Mini World wooden-and-stone cabin featuring a sloped terracotta shingle roof and an ornate bronze hanging lantern glowing with cyan-blue flame on its stone wall, plus curved 3D golden-orange foxtail grass plumes. Cinematic studio lighting: volumetric golden-hour sunrise sunbeams, rich shallow depth-of-field bokeh, dynamic 30fps 3D camera tracking, and punchy motion blur on fast action. Main character "Kirocute": an agile cute chibi-proportioned Mini World 3D tribal scout (smooth matte cartoon skin and sculpted dark-brown hair with rounded chibi head), wearing a tan leather forehead headband with one upright white eagle feather banded with red and a black tip on the side, three small vertical red dots painted on his forehead, two short red war-paint stripes on each cheek, expressive animated cartoon eyes and eyebrows, an open smooth brown buckskin vest, cream waist cloth, dark brown boots, holding a smooth curved crescent-bladed stone survival axe lashed to a round wooden handle. Fast, snappy, human-like acting with anticipation, follow-through, natural weight shift, asymmetric poses, breathing shoulders, and lively momentum. Detailed expressive eye-line direction: Kirocute glances high up into the sky in brief awe with wide eyes, then snaps his gaze sharply down onto the exact bark spot of the smooth round brown tree trunk right beside him, narrowing his brows with fierce focus as he swings. Strict spatial depth & physical contact grounding: a colossal floating Mini World sky island topped with fluffy rounded trees and a cascading waterfall hangs FAR HIGH in the misty background sky (distant atmospheric scale, zero physical interaction); the sloped-roof wooden cabin with its glowing cyan lantern sits further back to the left in soft depth blur; Kirocute plants BOTH boots solidly on the velvety grass right next to the smooth round brown Mini World tree trunk in the midground, making DIRECT physical axe-blade contact into the trunk with real recoil, trunk shake, falling red apples/leaves, and smooth wood splinters bursting outward from the strike notch. Action: Brisk sunrise shot — Kirocute takes a quick breath, snaps his eyes from the distant floating island down to the nearby tree trunk, whips his curved stone axe back over his shoulder in full anticipation, and drives two fast powerful chops right into the smooth round trunk sending wood chips and pink sakura petals whipping through golden sunbeams. No UI, no HUD, no text, no watermarks.
+    ```
 
 ---
 
-## 5. Changelog
+## 3. Thư viện Ảnh Mẫu Tham Chiếu
+* **Chuẩn Thế giới & Cây cối Mini World (`style_references\miniworld_world_refs\`):**
+  - `mw_01_forest_trees.jpg` — Rừng cây Mini World chuẩn: thân nâu nhẵn có cành nhánh, tán lá chùm phồng có táo đỏ, cỏ đuôi chồn vàng cam cong, lá rụng bầu dục.
+  - `mw_02_golden_meadow_trees.jpg` — Đồng cỏ vàng & hoa trắng Mini World.
+  - `mw_03_night_desert_palms.jpg` — Đêm sa mạc Mini World với cây dừa lá cong & xương rồng nhánh dưới bầu trời tím sao.
+  - `mw_04_sakura_skyisland_cabin.jpg` & `mw_05_day1_chop_tree.jpg` — Nhà gỗ mái ngói dốc, đèn lồng xanh cyan, sân gạch đá mịn và rìu đá lưỡi cong `DAY 1`.
+  - `gemini_v3_shot01_forest.png` → `gemini_v3_shot04_skyisland_chop.png` — **4 ảnh kiểm chứng bộ video `v3` sinh từ Gemini Web Pro** đạt chuẩn 100% cây cối, bậc địa hình mịn, mái ngói dốc và nhân vật Chibi Mini World (không còn khối pixel Minecraft).
+* **Chuẩn Khuôn Mẫu Góc Máy, Ánh Sáng & Nhịp Hành Động (`style_references\new_mau_nether\`):**
+  - `f01_00m10s.jpg` → `f08_07m00s.jpg` — Dùng tham khảo bokeh, volumetric light, motion blur và nhịp chiến đấu/di chuyển 30fps.
+
+---
+
+## 4. Changelog
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
-| `2026-12-28` | `v1.0.0` | Chuyển workspace sang `D:\video _tools\video_chonay\aivideo\`, trích xuất mẫu `NETHER VS OVERWORLD - Alex & Steve Legends` (`30fps` 3D Voxel Cinematic Action) và thiết lập pipeline tạo video chuyển động thật qua Gemini Web Pro. |
-| `2026-12-28` | `v1.1.0` | Kiểm chứng thành công Cảnh 1 text-to-video tự động trên Gemini Web Pro (`Kirocute's Forest Sprint`, ~9s, 16:9, 8.1 MB); lưu ảnh kiểm chứng `gemini_verified_shot01_kirocute.png`, khóa khối `[STYLE LOCK]` + `[CHARACTER LOCK — KIROCUTE]` và cập nhật file `SETUP_PIPELINE.md` cùng rule plugin toàn cục. |
-| `2026-12-28` | `v1.2.0` | Hoàn thành tự động trọn bộ Cảnh 2–4 trên Gemini Web Pro (`Kirocute's Map Discovery`, `Voxel Desert Stealth`, `Kirocute's Voxel Adventure`) đồng nhất 100% nhân vật Kirocute; lưu đủ 4 ảnh kiểm chứng vào `style_references\new_mau_nether\`. |
-| `2026-12-28` | `v1.3.0` | Tiếp nhận phản hồi chất lượng từ người dùng: hình ảnh đã đạt, cần cải thiện animation bớt máy móc (thêm anticipation, follow-through, weight shift kiểu con người), ánh mắt có điểm nhìn cụ thể (eye-line match), tách bạch rõ chiều sâu tiền cảnh/trung cảnh/hậu cảnh để không bị tương tác lệch với vật ở xa, và đẩy nhanh nhịp độ hành động. Đã khóa thêm khối `[ANIMATION & DEPTH LOCK]` bắt buộc cho mọi prompt mới. |
+| `2026-12-28` | `v1.0.0`–`v1.2.0` | Khởi tạo pipeline Gemini Web Pro `Tạo video • 16:9` → Antigravity FFmpeg và ghép bản thử đầu tiên `miniworld_voxel_30s.mp4`. |
+| `2026-12-28` | `v1.3.0`–`v1.3.1` | Bổ sung `[ANIMATION & DEPTH LOCK]` (chuyển động giống con người, eye-line rõ ràng, chiều sâu 3 lớp không gian, nhịp nhanh). |
+| `2026-12-30` | `v2.0.0` | **Hiệu chỉnh quan trọng từ người dùng:** Cây cối, địa hình và đồ họa phải chuẩn **Mini World: Creata** (thân cây tròn nhẵn có nhánh, tán lá chùm mềm có táo đỏ, cỏ đuôi chồn vàng cong, mái ngói dốc, chất liệu sơn mịn — **cấm dùng từ khóa `"Minecraft"` / `"pixel-textured"`** vì video Minecraft chỉ làm khuôn mẫu nhịp diễn hoạt & điện ảnh). Đã lưu 5 ảnh chuẩn thế giới Mini World vào `style_references\miniworld_world_refs\` và viết lại `[MINI WORLD VISUAL LOCK]`. |
+| `2026-12-30` | `v2.0.1` | Kiểm chứng thành công trọn bộ **4 cảnh `v3`** chuẩn đồ họa cây cối & nhân vật **Mini World: Creata** trên Gemini Web Pro (`10s`, `16:9` mỗi cảnh, đồng nhất 100% cây thân tròn tán chùm có táo đỏ, bậc đất cỏ mịn, dừa lá cong sa mạc, mái ngói dốc đèn lồng xanh và chiều sâu 3 lớp). Đã lưu đủ 4 ảnh kiểm chứng `gemini_v3_shot01..04.png` và script ghép mượt `stitch_miniworld_30s_v3.py`. |
+| `2026-12-30` | `v2.1.0` | Đóng gói trọn bộ bàn giao đa máy (`.md` + `.txt` + `_portable_plugins_backup\`), lưu nguyên văn 4 prompt `v3` + 4 link Gemini vào Bible & `PROMPTS_V3_MINIWORLD.txt`, chuyển script ghép sang đường dẫn tương đối tự động để chạy trên mọi ổ đĩa ở máy nhà. |

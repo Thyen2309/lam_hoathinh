@@ -1,15 +1,15 @@
 {
   "name": "goolee-2d-studio",
-  "displayName": "Goolee 2D Animation Studio",
-  "version": "1.0.0",
-  "description": "Lineless flat-vector 2D character design, grainy gouache backgrounds, Tartakovsky rim-light silhouettes, and cutout 2D animation workflow modeled on Goolee Animation, paired with an auto-updating Style Bible.",
+  "displayName": "Video Studio (Voxel 3D & Goolee 2D)",
+  "version": "1.1.0",
+  "description": "Animation studio workflow anchored at D:\\video _tools\\video_chonay\\aivideo: defaults to 3D Blocky/Voxel Cinematic Action (Gemini Web Pro real-motion pipeline) with Goolee 2D flat-vector animation available on request, paired with auto-updating Style Bibles.",
   "logo": "assets/logo.svg",
   "author": {
-    "name": "Local Studio (D:\\aivideo)"
+    "name": "Local Studio (D:\\video _tools\\video_chonay\\aivideo)"
   },
   "suggestedPrompts": [
-    "Thiết kế nhân vật mới theo đúng chuẩn nét vẽ Goolee 2D và lưu vào D:\\aivideo",
-    "Chuyển kịch bản hoặc video gameplay thành storyboard và bộ ảnh 2D chuẩn video_mau",
-    "Cập nhật quy tắc nét vẽ mới vào GOOLEE_2D_STYLE_BIBLE.md"
+    "Tạo clip chuyển động thật 3D Voxel trên Gemini Web theo VOXEL_3D_STYLE_BIBLE.md",
+    "Ghép các clip shot_XX.mp4 với âm thanh gốc và xuất vào san_pham",
+    "Chuyển sang phong cách 2D Goolee (GOOLEE_2D_STYLE_BIBLE.md)"
   ]
 }

@@ -1,8 +1,8 @@
-import subprocess
+﻿import subprocess
 from pathlib import Path
 import imageio_ffmpeg
 
-base = Path(r"D:\video _tools\video_chonay\aivideo")
+base = Path(__file__).resolve().parent
 clips_dir = base / "scenes" / "voxel_30s"
 audio_path = base / "scenes" / "miniworld_ep01_30s" / "master_audio.m4a"
 out_mp4 = base / "san_pham" / "miniworld_voxel_30s.mp4"
@@ -56,3 +56,4 @@ for t in clips_dir.glob("_thumb_*.jpg"):
     t.unlink(missing_ok=True)
 
 print(f"DONE: {out_mp4} ({out_mp4.stat().st_size/1048576:.2f} MB)")
+

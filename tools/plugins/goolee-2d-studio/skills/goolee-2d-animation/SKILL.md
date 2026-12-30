@@ -1,13 +1,13 @@
 ---
 name: goolee-2d-animation
-description: "Create 2D characters, keyframes, Krita layered rigs, storyboards, and 2D animated shorts in the exact Goolee Animation style (video_mau): lineless flat-vector characters (0px outer outline, selective tapered inner facial/seam lines, flat pupil-less iris with no anime gloss, hard polygonal rim lights) over chalky/grainy gouache atmospheric backgrounds, using economical 2D cutout, silhouette-impact, and photo-card montage animation. Enforces live sync with D:\\aivideo\\GOOLEE_2D_STYLE_BIBLE.md."
+description: "Create 2D characters, keyframes, Krita layered rigs, storyboards, and 2D animated shorts in the exact Goolee Animation style (video_mau): lineless flat-vector characters (0px outer outline, selective tapered inner facial/seam lines, flat pupil-less iris with no anime gloss, hard polygonal rim lights) over chalky/grainy gouache atmospheric backgrounds, using economical 2D cutout, silhouette-impact, and photo-card montage animation. Enforces live sync with D:\\video _tools\\aivideo\\GOOLEE_2D_STYLE_BIBLE.md."
 ---
 
 # Goolee 2D Animation Studio (`video_mau` Style Contract)
 
 Produces 2D animated shorts, character sheets, keyframes, and Krita rigs matching **Goolee Animation** (*Tiểu Sử Anh Hùng Võ Thị Sáu*, Design & Concept Art: Huyen Trang), combining principles from `illustration-flat` (lineless shape-on-shape silhouettes), `illustration-grainy-gouache` (dry textured background brushwork), and `2d-character-rig-animation` (layered cutout rigs).
 
-**Single Source of Truth:** Always read `D:\aivideo\GOOLEE_2D_STYLE_BIBLE.md` at the start of a task for the latest user-tuned overrides and reference frames in `D:\aivideo\style_references\`.
+**Single Source of Truth:** Always read `D:\video _tools\aivideo\GOOLEE_2D_STYLE_BIBLE.md` at the start of a task for the latest user-tuned overrides and reference frames in `D:\video _tools\aivideo\style_references\`.
 
 ---
 
@@ -56,7 +56,7 @@ Break scripts into 3–5 second shots at `1920×1080`, `24 fps`. Mix shot types 
 **Completion criterion:** Every shot declares its Mood Script (`A`–`F`), camera move, and moving layer list.
 
 ### Step 2: Lock Character Sheet & Keyframes (Master Prompt Formula)
-Always include the **Style Lock Prefix** and **Anti-Drift Suffix** in every image generation prompt, passing the approved character sheet (and a matching `D:\aivideo\style_references\*.jpg` frame when supported) as visual reference:
+Always include the **Style Lock Prefix** and **Anti-Drift Suffix** in every image generation prompt, passing the approved character sheet (and a matching `D:\video _tools\aivideo\style_references\*.jpg` frame when supported) as visual reference:
 
 - **Style Lock Prefix:**
   > `2D lineless flat-vector animated film frame inspired by Genndy Tartakovsky's Samurai Jack and Cartoon Saloon (Goolee Animation style), 16:9 widescreen. Characters are constructed from razor-sharp outline-free flat color shapes (zero black outer outlines on skin, hair, jaw, or clothes; zero soft airbrush gradients on characters). Selective thin tapered dark-espresso inner lines ONLY for upper eyelashes, sharp calligraphic eyebrows visible over bangs, minimal tiny curved nose-tip hook, simple flat lip wedge, and hairline collar/placket seams. Eyes have flat warm off-white sclera and a single flat solid matte brown/dark iris disc with NO black pupil and NO white anime sparkle highlights. Hair is one bold solid graphic shape.`
@@ -65,7 +65,7 @@ Always include the **Style Lock Prefix** and **Anti-Drift Suffix** in every imag
 
 **Completion criterion:** Inspect every generated image via `read_file`; reject and regenerate if thick black comic outlines, glossy anime eye sparkles, or 3D/airbrushed skin shading appear.
 
-### Step 3: Krita Character Library (`D:\aivideo\characters\<NAME>\`)
+### Step 3: Krita Character Library (`D:\video _tools\aivideo\characters\<NAME>\`)
 When storing a reusable character via Krita MCP, organize `<NAME>_master.kra` into cutout-ready layers (following `2d-character-rig-animation` draw order):
 1. `07_Rim_Light_Hard` (polygonal white/blue/amber edge highlights, toggled per lighting mood)
 2. `06_Face_Rig` (`Brows_Over_Bangs`, `Eyelids_Upper`, `Iris_Flat`, `Sclera`, `Mouth_Shapes`)
@@ -81,6 +81,6 @@ When storing a reusable character via Krita MCP, organize `<NAME>_master.kra` in
 
 ### Step 5: Mandatory Living Bible Sync
 Whenever ANY drawing rule, prompt phrase, color hex, character proportion, or animation technique is tuned or corrected — or a new benchmark image is approved:
-1. Edit `D:\aivideo\GOOLEE_2D_STYLE_BIBLE.md` immediately to reflect the new rule.
-2. Save the approved image to `D:\aivideo\style_references\` and reference it in the Bible.
+1. Edit `D:\video _tools\aivideo\GOOLEE_2D_STYLE_BIBLE.md` immediately to reflect the new rule.
+2. Save the approved image to `D:\video _tools\aivideo\style_references\` and reference it in the Bible.
 3. Log the date and change in the Bible's `Changelog`.

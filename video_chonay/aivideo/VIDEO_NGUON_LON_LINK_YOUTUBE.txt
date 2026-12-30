@@ -1,0 +1,14 @@
+2 FILE VIDEO GỐC > 100 MB (ĐÃ ĐẶT TRONG .gitignore ĐỂ TRÁNH LỖI GIỚI HẠN 100MB CỦA GITHUB)
+Khi clone repo `Thyen2309/lam_hoathinh` về máy ở nhà, nếu cần tải lại 2 video gốc này:
+
+1. Video gameplay cần chuyển thể (`videochange\`, 595 MB, dài 26:01):
+   - Tên gốc: Tóm tắt 100 ngày sinh tồn phiên bản mới nhất Mini World 2025
+   - Link YouTube: https://www.youtube.com/watch?v=BWwuQ-m9lXk
+   - Bỏ vào thư mục: `video_chonay\aivideo\videochange\`
+
+2. Video khuôn mẫu nhịp diễn hoạt & ánh sáng 30fps (`video_mau\`, 303 MB, dài 12:34):
+   - Tên gốc: NETHER VS OVERWORLD - Alex & Steve Legends
+   - Link YouTube: https://www.youtube.com/watch?v=vj3T_72o6bI
+   - Bỏ vào thư mục: `video_chonay\aivideo\video_mau\`
+
+(Tất cả các video < 100 MB trong `san_pham\`, `scenes\`, ảnh mẫu `style_references\`, nhân vật `characters\`, tài liệu `.md`/`.txt` và `_portable_plugins_backup\` đều ĐÃ ĐƯỢC PUSH ĐẦY ĐỦ lên Git!)
